@@ -1,6 +1,6 @@
 # JakePine Odin Tools
 
-Editor plugins for [Odin Inspector](https://odininspector.com/) (Sirenix) that read C# source at edit time. Unity 2021+ / C# 9+.
+Inspector extensions for [Odin Inspector](https://odininspector.com/) (Sirenix). Unity 2021+ / C# 9+.
 
 ---
 
@@ -8,8 +8,9 @@ Editor plugins for [Odin Inspector](https://odininspector.com/) (Sirenix) that r
 
 - **[OdinBatch](OdinBatch/README.md)** — propagate Odin/Unity inspector attributes across members using `BatchBegin` / `BatchEnd` markers in source.
 - **[OdinAutoTooltip](OdinAutoTooltip/README.md)** — apply `TooltipAttribute` from XML `/// <summary>` doc comments.
+- **[RangeWithOverride](RangeWithOverride/)** — float/int sliders whose number fields allow values outside the slider bounds. Use `[RangeWithOverride(0f, 1f)]`, or pass `allowOverride: false` for normal clamping. No `OdinSource` dependency.
 
-See each plugin’s README for installation details, examples, and options.
+See the source-based plugins' READMEs for installation details, examples, and options.
 
 ---
 
@@ -17,11 +18,12 @@ See each plugin’s README for installation details, examples, and options.
 
 | Folder | Required? |
 |---|---|
-| **OdinSource** | **Yes** — if you use any plugin below |
+| **OdinSource** | **Yes** — if you use OdinBatch or OdinAutoTooltip |
 | **OdinBatch** | No — delete if you do not need batch attributes |
 | **OdinAutoTooltip** | No — delete if you do not need auto-tooltips |
+| **RangeWithOverride** | No — omit if you do not need overridable sliders |
 
-If you remove a plugin folder, leave **OdinSource** in place. Both plugins share one source-line cache through `OdinSourceFileHelper`.
+If you use **OdinBatch** or **OdinAutoTooltip**, leave **OdinSource** in place. These two plugins share one source-line cache through `OdinSourceFileHelper`.
 
 ---
 
@@ -41,8 +43,11 @@ JakePineOdinTools/
 │   ├── README.md
 │   ├── Runtime/
 │   └── Editor/
-└── OdinAutoTooltip/             ← optional — XML summary → tooltips
-    ├── README.md
+├── OdinAutoTooltip/             ← optional — XML summary → tooltips
+│   ├── README.md
+│   └── Editor/
+└── RangeWithOverride/           ← optional — overridable numeric sliders
+    ├── Runtime/
     └── Editor/
 ```
 ---
@@ -50,4 +55,4 @@ JakePineOdinTools/
 ## Requirements
 
 - Unity Editor
-- Odin Inspector (for **OdinBatch** and **OdinAutoTooltip**; **OdinSource** has no Odin dependency)
+- Odin Inspector (for **OdinBatch**, **OdinAutoTooltip**, and **RangeWithOverride**; **OdinSource** has no Odin dependency)
