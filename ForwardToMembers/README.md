@@ -43,7 +43,7 @@ The first path argument can also be written as `"x, y"`.
 
 <img src="https://github.com/user-attachments/assets/d4d54652-a8f6-4022-b6f5-7c2c9d1b76c2" alt="image" width="455" />### Multiple atributes on a member
 
-X has to attributes being applied to it, orange and min value:
+X has two attributes being applied to it, orange and min value:
 
 ```csharp
 [ForwardToMember(typeof(GUIColorAttribute), "x", "orange")]
@@ -70,16 +70,13 @@ public Pose pose;
 This example passes four color channels to `GUIColor`, disables Y when `lockY` is enabled and X is greater than 5, and sets a custom z label and width:
 
 ```csharp
-public class ForwardingExample : MonoBehaviour
-{
-    public bool lockY;
+public bool lockY;
 
-    [ForwardToMember(typeof(GUIColorAttribute), "x", 1f, 0.5f, 0.5f, 1f)]
-    [ForwardToMember(typeof(DisableIfAttribute), "y", "@$root.lockY && $root.conditional.x > 5f")]
-    [ForwardToMember(typeof(LabelTextAttribute), "z", "Depth")]
-    [ForwardToMember(typeof(LabelWidthAttribute), "z", 40)]
-    public Vector3 arguments;
-}
+[ForwardToMember(typeof(GUIColorAttribute), "x", 1f, 0.5f, 0.5f, 1f)]
+[ForwardToMember(typeof(DisableIfAttribute), "y", "@$root.lockY && $root.conditional.x > 5f")]
+[ForwardToMember(typeof(LabelTextAttribute), "z", "Depth")]
+[ForwardToMember(typeof(LabelWidthAttribute), "z", 40)]
+public Vector3 arguments;
 ```
 
 <img src="https://github.com/user-attachments/assets/692943a4-6361-4a2b-9f95-84b821ade590" alt="image" width="460" />**Expressions resolve in the context of the member receiving the attribute, not where** `[ForwardToMember]` **is written**.
