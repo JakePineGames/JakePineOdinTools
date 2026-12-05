@@ -105,20 +105,20 @@ public class DemoMono : MonoBehaviour
 {
     public bool lockPose;
 
-    // Option 1: cast to the declaring type.
-    // $property.Parent is byCast, and its ParentValues[0] is the DemoMono that declares it. Casting gives typed
+    // Option 1: get the DemoMono from ParentValues, cast it, then access lockPose.
+    // $property.Parent is viaParentValues, and its ParentValues[0] is the DemoMono that declares it. Casting gives typed
     // access to its members.
     [ForwardToMember(typeof(DisableIfAttribute), "position",
         "@((DemoMono)$property.Parent.ParentValues[0]).lockPose")]
-    public Pose byCast;
+    public Pose viaParentValues;
 
-    // Option 2: read the field by name, then cast it to the type of the value.
-    // $property is the receiving member (byName.position). .Parent is byName, and .Parent again is the DemoMono
-    // where [ForwardToMember] is written, so Children["lockPose"] reads a field from that same context.
-    // You still need to cast to the type of the value: WeakSmartValue returns object, so lockPose is cast with (bool).
+    // Option 2: get the DemoMono by walking up the property tree, cast it, then access lockPose.
+    // $property is the receiving member (viaPropertyTree.position). .Parent is viaPropertyTree, and .Parent again is the DemoMono
+    // where [ForwardToMember] is written. Its ValueEntry.WeakSmartValue is the DemoMono instance, typed as object,
+    // so it is cast to DemoMono before reading lockPose.
     [ForwardToMember(typeof(DisableIfAttribute), "position",
-        "@(bool)$property.Parent.Parent.Children[\"lockPose\"].ValueEntry.WeakSmartValue")]
-    public Pose byName;
+        "@((DemoMono)$property.Parent.Parent.ValueEntry.WeakSmartValue).lockPose")]
+    public Pose viaPropertyTree;
 }
 ```
 
