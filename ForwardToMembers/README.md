@@ -1,0 +1,117 @@
+# ForwardToMembers
+
+Forward one attribute to named members of a field or property, without modifying the member's type. Requires Odin Inspector and both the `Runtime` and `Editor` folders.
+
+Each `[ForwardToMember]` forwards **one** attribute to the named member or members:
+
+```csharp
+using Sirenix.OdinInspector;
+using UnityEngine;
+
+[ForwardToMember(typeof(HideInInspector), "x")]
+[ForwardToMember(typeof(GUIColorAttribute), "y", "blue")]
+[ForwardToMember(typeof(MaxValueAttribute), "z", 10)]
+public Vector3 vector3;
+```
+
+This requests that X be hidden, Y colored blue, and Z limited to 10. Arguments after the member name are passed to the forwarded attribute's constructor.
+
+`HideInInspector` is a special case: removing a child from Odin's property tree can crash drawers that expect a fixed number of children. The processor instead forwards `HideIf("@true", false)` to keep the child in the tree.
+
+### Using `nameof`
+
+The same example can use `nameof` so member renames are reflected in the paths:
+
+```csharp
+[ForwardToMember(typeof(HideInInspector), nameof(Vector3.x))]
+[ForwardToMember(typeof(GUIColorAttribute), nameof(Vector3.y), "blue")]
+[ForwardToMember(typeof(MaxValueAttribute), nameof(Vector3.z), 10)]
+public Vector3 named;
+```
+
+### Multiple members
+
+Separate member names with commas to forward the same attribute to each one. Here X and Y are blue, while Z is red:
+
+```csharp
+[ForwardToMember(typeof(GUIColorAttribute), "x,y", "orange")]
+[ForwardToMember(typeof(GUIColorAttribute), "z", "red")]
+public Vector3 multipleMembers;
+```
+
+The first path argument can also be written as `"x, y"`.
+
+### Multiple atributes on a member
+
+X has to attributes being applied to it, orange and min value:
+
+```csharp
+[ForwardToMember(typeof(GUIColorAttribute), "x", "orange")]
+[ForwardToMember(typeof(MinValueAttribute), "x", 0)]
+public Vector3 multipleAttributes;
+```
+
+### Nested members
+
+Stack one `[ForwardToMember]` per attribute on the parent field. Unity's `Pose` struct has public `position` (`Vector3`) and `rotation` (`Quaternion`) fields, so a dotted path reaches into them:
+
+```csharp
+using Sirenix.OdinInspector;
+using UnityEngine;
+
+public class Example : MonoBehaviour
+{
+    // Hide pose.position.y
+    [ForwardToMember(typeof(HideInInspector), "position.y")]
+    // Make pose.position.x and pose.position.z read-only (two paths in one string)
+    [ForwardToMember(typeof(ReadOnlyAttribute), "position.x, position.z")]
+    // Tint the whole rotation field
+    [ForwardToMember(typeof(GUIColorAttribute), "rotation", 0.6f, 0.8f, 1f, 1f)]
+    public Pose pose;
+}
+```
+
+### Constructor arguments and expressions
+
+This example passes four color channels to `GUIColor`, disables Y when `lockY` is enabled and X is greater than 5, and sets a custom z label and width:
+
+```csharp
+using Sirenix.OdinInspector;
+using UnityEngine;
+
+public class ForwardingExample : MonoBehaviour
+{
+    public bool lockY;
+
+    [ForwardToMember(typeof(GUIColorAttribute), "x", 1f, 0.5f, 0.5f, 1f)]
+    [ForwardToMember(typeof(DisableIfAttribute), "y", "@$root.lockY && $root.conditional.x > 5f")]
+    [ForwardToMember(typeof(LabelTextAttribute), "z", "Depth")]
+    [ForwardToMember(typeof(LabelWidthAttribute), "z", 40)]
+    public Vector3 arguments;
+}
+```
+
+**Expressions resolve in the context of the member receiving the attribute, not where** `[ForwardToMember]` **is written**.
+
+Here, `$root` refers to the inspected root object, so the expressions can access its fields. It is not necessarily the object containing the annotated field when that field is nested. The visible result also depends on the drawer.
+
+Constructor arguments follow the member names. Attributes with no constructor arguments need none. To set public writable properties or fields on the constructed attribute, supply alternating name/value pairs through `Properties`:
+
+```csharp
+[ForwardToMember(typeof(InfoBoxAttribute), "position", "Check the position",
+    Properties = new object[] { "InfoMessageType", InfoMessageType.Warning })]
+public Pose infoPose;
+```
+
+C# attribute arguments must be compile-time attribute-compatible values (such as constants, enums, `typeof`, and arrays of allowed values). They cannot be arbitrary runtime objects. Supply the constructor arguments expected by the target attribute.
+
+### 
+
+## Important limitations
+
+- Forwarding changes Odin's attributes for child **properties it resolves**. A drawer that draws a type as a single control without drawing its children may ignore forwarded attributes; the result depends on the drawer.
+- Forwarding `HideInInspector` is converted to `HideIf("@true")`, and `ReadOnly` to `DisableIf("@true")`, because Odin applies both during property setup rather than from the forwarded attributes. Other attributes handled that way may have no effect, and attributes that remove properties from the tree may crash drawers that expect a fixed number of children.
+- Paths describe fields or properties in the inspector tree. Collection indices, synthetic group nodes and methods are not supported. A member must be exposed and processed by Odin for the forwarded attribute to have an effect.
+- The target attribute must be meaningful for the member's type and supported by its Odin drawer. Conditional attributes resolve expressions in the target member's context, not necessarily the annotated parent's context.
+- The processor warns about invalid paths and attribute construction or property-setting failures in the Unity console. A reflected member may still be omitted by Odin or handled by a compound drawer.
+- Existing attributes are not removed. If an attribute type disallows multiple instances and is already present on a target, it is retained and a warning is logged. When multiple forwarding directives target the same member with the same single-use attribute, the nearest ancestor wins; within that ancestor the first processed directive wins. Different processors may execute in different orders, so avoid forwarding the same single-use attribute through both systems.
