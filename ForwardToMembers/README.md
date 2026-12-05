@@ -13,7 +13,8 @@ using UnityEngine;
 [ForwardToMember(typeof(MaxValueAttribute), "z", 10)]
 public Vector3 vector3;
 ```
-<img width="456" height="22" alt="image" src="https://github.com/user-attachments/assets/b4364ffe-8e9a-4e11-a02b-c78628de42dc" />
+<img width="461" height="27" alt="image" src="https://github.com/user-attachments/assets/e3c2c924-f9a5-4e9f-8a71-309e58cd35c3" />
+
 
 This requests that X be hidden, Y colored blue, and Z limited to 10. Arguments after the member name are passed to the forwarded attribute's constructor.
 
@@ -40,6 +41,7 @@ Separate member names with commas to forward the same attribute to each one. Her
 public Vector3 multipleMembers;
 ```
 The first path argument can also be written as `"x, y"`.
+
 <img width="455" height="23" alt="image" src="https://github.com/user-attachments/assets/d4d54652-a8f6-4022-b6f5-7c2c9d1b76c2" />
 
 ### Multiple atributes on a member
@@ -106,6 +108,7 @@ Constructor arguments follow the member names. Attributes with no constructor ar
     Properties = new object[] { "InfoMessageType", InfoMessageType.Warning })]
 public Pose infoPose;
 ```
+<img width="469" height="98" alt="image" src="https://github.com/user-attachments/assets/d5e77f77-3cfe-4ef5-8914-72881e98aa3a" />
 
 C# attribute arguments must be compile-time attribute-compatible values (such as constants, enums, `typeof`, and arrays of allowed values). They cannot be arbitrary runtime objects. Supply the constructor arguments expected by the target attribute.
 
