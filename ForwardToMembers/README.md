@@ -1,4 +1,4 @@
-<img width="460" height="44" alt="image" src="https://github.com/user-attachments/assets/692943a4-6361-4a2b-9f95-84b821ade590" /># ForwardToMembers
+# ForwardToMembers
 
 Forward one attribute to named members of a field or property, without modifying the member's type. Requires Odin Inspector and both the `Runtime` and `Editor` folders.
 
@@ -93,7 +93,7 @@ public class ForwardingExample : MonoBehaviour
     public Vector3 arguments;
 }
 ```
-<img width="460" height="44" alt="image" src="https://github.com/user-attachments/assets/bc3171c7-a093-455a-be07-f6462f0b832b" />
+<img width="460" height="44" alt="image" src="https://github.com/user-attachments/assets/692943a4-6361-4a2b-9f95-84b821ade590" />
 
 **Expressions resolve in the context of the member receiving the attribute, not where** `[ForwardToMember]` **is written**.
 
