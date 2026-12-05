@@ -1,4 +1,4 @@
-# ForwardToMembers
+<img width="460" height="44" alt="image" src="https://github.com/user-attachments/assets/692943a4-6361-4a2b-9f95-84b821ade590" /># ForwardToMembers
 
 Forward one attribute to named members of a field or property, without modifying the member's type. Requires Odin Inspector and both the `Runtime` and `Editor` folders.
 
@@ -13,6 +13,7 @@ using UnityEngine;
 [ForwardToMember(typeof(MaxValueAttribute), "z", 10)]
 public Vector3 vector3;
 ```
+<img width="456" height="22" alt="image" src="https://github.com/user-attachments/assets/b4364ffe-8e9a-4e11-a02b-c78628de42dc" />
 
 This requests that X be hidden, Y colored blue, and Z limited to 10. Arguments after the member name are passed to the forwarded attribute's constructor.
 
@@ -38,8 +39,8 @@ Separate member names with commas to forward the same attribute to each one. Her
 [ForwardToMember(typeof(GUIColorAttribute), "z", "red")]
 public Vector3 multipleMembers;
 ```
-
 The first path argument can also be written as `"x, y"`.
+<img width="455" height="23" alt="image" src="https://github.com/user-attachments/assets/d4d54652-a8f6-4022-b6f5-7c2c9d1b76c2" />
 
 ### Multiple atributes on a member
 
@@ -50,6 +51,7 @@ X has to attributes being applied to it, orange and min value:
 [ForwardToMember(typeof(MinValueAttribute), "x", 0)]
 public Vector3 multipleAttributes;
 ```
+<img width="454" height="25" alt="image" src="https://github.com/user-attachments/assets/5d4914bd-2e67-49e6-91d5-d479da1df5f8" />
 
 ### Nested members
 
@@ -70,6 +72,7 @@ public class Example : MonoBehaviour
     public Pose pose;
 }
 ```
+<img width="467" height="63" alt="image" src="https://github.com/user-attachments/assets/12d3e655-8de8-4b52-b098-72d7fb655a9f" />
 
 ### Constructor arguments and expressions
 
@@ -90,6 +93,7 @@ public class ForwardingExample : MonoBehaviour
     public Vector3 arguments;
 }
 ```
+<img width="460" height="44" alt="image" src="https://github.com/user-attachments/assets/bc3171c7-a093-455a-be07-f6462f0b832b" />
 
 **Expressions resolve in the context of the member receiving the attribute, not where** `[ForwardToMember]` **is written**.
 
