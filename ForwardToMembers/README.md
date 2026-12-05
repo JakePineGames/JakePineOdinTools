@@ -56,19 +56,13 @@ public Vector3 multipleAttributes;
 Stack one `[ForwardToMember]` per attribute on the parent field. Unity's `Pose` struct has public `position` (`Vector3`) and `rotation` (`Quaternion`) fields, so a dotted path reaches into them:
 
 ```csharp
-using Sirenix.OdinInspector;
-using UnityEngine;
-
-public class Example : MonoBehaviour
-{
-    // Hide pose.position.y
-    [ForwardToMember(typeof(HideInInspector), "position.y")]
-    // Make pose.position.x and pose.position.z read-only (two paths in one string)
-    [ForwardToMember(typeof(ReadOnlyAttribute), "position.x, position.z")]
-    // Tint the whole rotation field
-    [ForwardToMember(typeof(GUIColorAttribute), "rotation", 0.6f, 0.8f, 1f, 1f)]
-    public Pose pose;
-}
+// Hide pose.position.y
+[ForwardToMember(typeof(HideInInspector), "position.y")]
+// Make pose.position.x and pose.position.z read-only (two paths in one string)
+[ForwardToMember(typeof(ReadOnlyAttribute), "position.x, position.z")]
+// Tint the whole rotation field
+[ForwardToMember(typeof(GUIColorAttribute), "rotation", 0.6f, 0.8f, 1f, 1f)]
+public Pose pose;
 ```
 
 <img src="https://github.com/user-attachments/assets/12d3e655-8de8-4b52-b098-72d7fb655a9f" alt="image" width="467" />### Constructor arguments and expressions
@@ -76,9 +70,6 @@ public class Example : MonoBehaviour
 This example passes four color channels to `GUIColor`, disables Y when `lockY` is enabled and X is greater than 5, and sets a custom z label and width:
 
 ```csharp
-using Sirenix.OdinInspector;
-using UnityEngine;
-
 public class ForwardingExample : MonoBehaviour
 {
     public bool lockY;
